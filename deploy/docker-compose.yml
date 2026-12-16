@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# HOLO Equipment chạy trên VPS: Caddy (HTTPS tự động) -> POS. Cấu hình trong file .env cạnh file này.
+# Chạy:      docker compose up -d
+# Mã khởi tạo lần đầu:  docker compose logs equipment
+# Cập nhật:  docker compose pull && docker compose up -d
+services:
+  equipment:
+    image: ghcr.io/sondv18/holo_equipment:${EQ_VERSION:-2}
+    restart: unless-stopped
+    environment:
+      EQ_PUBLIC_HOSTS: ${EQ_DOMAIN:?Khai báo EQ_DOMAIN trong file .env}
+      EQ_EXTERNAL_BACKUP_DIR: /backup-ext
+      TZ: ${TZ:-Asia/Ho_Chi_Minh}
+    volumes:
+      - ./data:/data
+      - ./backup-ext:/backup-ext
+    # Không mở cổng POS ra ngoài: chỉ Caddy truy cập được qua mạng nội bộ Docker.
+    expose:
+      - "48090"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - equipment
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      EQ_DOMAIN: ${EQ_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy-data:/data
+      - ./caddy-config:/config
