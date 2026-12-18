@@ -76,7 +76,7 @@ export default function Calendar() {
           <BranchSelect value={branchId} onChange={setBranchId} />
         </div>
         <div className="ml-auto flex flex-wrap gap-2 text-xs">
-          {(['reserved', 'active', 'overdue', 'returned', 'maintenance'] as const).map((k) => (
+          {(['reserved', 'active', 'overdue', 'returned', 'closed', 'maintenance'] as const).map((k) => (
             <span key={k} className={cx('rounded px-2 py-0.5', COLORS[k])}>
               {k === 'overdue' ? t('Quá hạn trả') : k === 'maintenance' ? t('Bảo dưỡng / sửa chữa') : statusLabel(k)}
             </span>
