@@ -7,7 +7,7 @@
 // Chạy trên máy tính (1366x800) và điện thoại (390x844). Không ghi gì vào dữ liệu ngoài việc mở ca nếu chưa mở.
 //
 // Cách chạy (Node 26 chạy thẳng file .ts):
-//   EQ_E2E_URL=http://127.0.0.1:47906 EQ_E2E_USER=chu EQ_E2E_PASS=... \
+//   EQ_E2E_URL=http://127.0.0.1:47915 EQ_E2E_USER=chu EQ_E2E_PASS=... \
 //   [EQ_E2E_USER2=thungan EQ_E2E_PASS2=...] [EQ_E2E_SHOTS=thu-muc-anh] [EQ_E2E_BROWSER=msedge|chrome|<đường dẫn exe>] \
 //   node scripts/tour-e2e.ts
 import fs from 'node:fs';
@@ -16,7 +16,7 @@ import { chromium, type Browser, type BrowserContext, type Page } from 'playwrig
 import { FULL_JOURNEY, TOURS } from '../apps/web/src/onboarding/tours/index.ts';
 import { journeySegments, stepsForDevice, visibleTours } from '../apps/web/src/onboarding/registry.ts';
 
-const BASE = (process.env.EQ_E2E_URL ?? 'http://127.0.0.1:47906').replace(/\/$/, '');
+const BASE = (process.env.EQ_E2E_URL ?? 'http://127.0.0.1:47915').replace(/\/$/, '');
 const SHOTS = process.env.EQ_E2E_SHOTS ?? '';
 const accounts = [
   { user: process.env.EQ_E2E_USER, pass: process.env.EQ_E2E_PASS },
