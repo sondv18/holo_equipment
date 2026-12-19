@@ -21,7 +21,7 @@ export default function AssetTypes() {
         title={t('Loại thiết bị & bảng giá')}
         actions={
           can('assets.write') && (
-            <Button onClick={() => setEdit({})}>
+            <Button data-tour="asset-types-add" onClick={() => setEdit({})}>
               <Plus size={16} /> {t('Thêm loại thiết bị')}
             </Button>
           )
@@ -30,6 +30,7 @@ export default function AssetTypes() {
         {t('Giá thuê tính theo tuần → ngày → giờ, làm tròn lên theo giờ. Giờ lẻ không vượt giá một ngày.')}
       </PageHeader>
       <Table
+        tour="asset-types-list"
         rows={list.data ?? []}
         rowKey={(r) => r.id}
         onRow={can('assets.write') ? (r) => setEdit(r) : undefined}
@@ -146,6 +147,7 @@ function TypeForm({ type, onClose }: { type: any | null; onClose: () => void }) 
   const digits = (set: (v: string) => void) => (e: React.ChangeEvent<HTMLInputElement>) => set(e.target.value.replace(/\D/g, ''));
   return (
     <Modal
+      tour="asset-type-form"
       open
       size="lg"
       onClose={onClose}

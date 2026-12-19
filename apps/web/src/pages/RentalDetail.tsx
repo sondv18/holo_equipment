@@ -80,7 +80,7 @@ export default function RentalDetail() {
           <StatusBadge status={st} overdue={r.overdue} />
           {r.overdue && <span className="text-sm text-red-600">{t('Quá hạn {d}', { d: duration(Date.now() - r.endAt) })}</span>}
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div data-tour="rental-actions" className="flex flex-wrap gap-2">
           {st === 'quote' && can('rentals.create') && <Button onClick={() => void confirmQuote()}>{t('Xác nhận đặt thiết bị')}</Button>}
           {st === 'reserved' && can('rentals.handover') && <Button onClick={() => setDlg('handover')}>{t('Bàn giao thiết bị')}</Button>}
           {st === 'active' && can('rentals.return') && <Button onClick={() => setDlg('return')}>{t('Nhận lại thiết bị')}</Button>}
@@ -229,7 +229,7 @@ export default function RentalDetail() {
         )}
       </Card>
 
-      <div className="grid grid-cols-2 gap-2 lg:grid-cols-6">
+      <div data-tour="rental-payments" className="grid grid-cols-2 gap-2 lg:grid-cols-6">
         <MoneyBox label={t('Tiền thuê')} value={m.baseMinor} />
         <MoneyBox label={t('Vận chuyển')} value={r.delivery.transportMinor} />
         <MoneyBox label={t('Phụ phí')} value={m.chargesMinor} />

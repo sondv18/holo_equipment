@@ -54,7 +54,7 @@ export default function Maintenance() {
         title={t('Bảo dưỡng & sửa chữa')}
         actions={
           can('maintenance.write') && (
-            <Button onClick={() => setCreating(true)}>
+            <Button data-tour="maintenance-add" onClick={() => setCreating(true)}>
               <Plus size={16} /> {t('Lập phiếu')}
             </Button>
           )
@@ -62,7 +62,7 @@ export default function Maintenance() {
       >
         {t('Thiết bị đang bảo dưỡng / sửa bị khóa lịch, không đặt hay giao được cho khách. Máy đến hạn bảo dưỡng theo giờ máy hoặc ngày được tự lập phiếu.')}
       </PageHeader>
-      <div className="flex flex-wrap gap-2">
+      <div data-tour="maintenance-filter" className="flex flex-wrap gap-2">
         <div className="w-56">
           <Select value={status} onChange={(e) => setStatus(e.target.value)}>
             <option value="planned,in_progress">{t('Chưa xong')}</option>
@@ -84,6 +84,7 @@ export default function Maintenance() {
       </div>
       {sel && <Alert kind="info">{t('Đang xem phiếu {code}', { code: sel.code })}</Alert>}
       <Table
+        tour="maintenance-list"
         rows={list.data ?? []}
         rowKey={(r) => r.id}
         onRow={(r) => setSp({ id: r.id })}

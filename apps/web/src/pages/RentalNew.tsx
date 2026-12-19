@@ -114,7 +114,7 @@ export default function RentalNew() {
   return (
     <div className="space-y-4">
       <PageHeader title={t('Tạo đơn thuê')}>{t('Chọn thời gian thuê, hệ thống chỉ cho chọn thiết bị còn trống trong khoảng đó.')}</PageHeader>
-      <Card title={t('1. Thời gian thuê')}>
+      <Card tour="rental-new-time" title={t('1. Thời gian thuê')}>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Field label={t('Giao thiết bị lúc')}>
             <DateTimeInput value={startAt} onChange={(v) => (setStartAt(v), v && endAt && endAt <= v && setEndAt(v + DAY_MS))} />
@@ -138,7 +138,7 @@ export default function RentalNew() {
         </div>
       </Card>
 
-      <Card title={t('2. Chọn thiết bị')}>
+      <Card tour="rental-new-assets" title={t('2. Chọn thiết bị')}>
         <div className="mb-3">
           <Input placeholder={t('Mã, serial, hãng, model…')} value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
@@ -267,7 +267,7 @@ export default function RentalNew() {
         </Card>
       )}
 
-      <Card title={t('3. Khách hàng')}>
+      <Card tour="rental-new-customer" title={t('3. Khách hàng')}>
         {customer ? (
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -309,7 +309,7 @@ export default function RentalNew() {
         )}
       </Card>
 
-      <Card title={t('4. Giao nhận, tiền cọc, giảm giá')}>
+      <Card tour="rental-new-terms" title={t('4. Giao nhận, tiền cọc, giảm giá')}>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Field label={t('Hình thức giao nhận')}>
             <Select value={deliveryMode} onChange={(e) => setDeliveryMode(e.target.value as 'pickup' | 'site')}>
@@ -348,7 +348,7 @@ export default function RentalNew() {
         </div>
       </Card>
 
-      <Card>
+      <Card tour="rental-new-submit">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             {lines.length ? (
