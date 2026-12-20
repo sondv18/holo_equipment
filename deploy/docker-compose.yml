@@ -5,7 +5,7 @@
 # Cập nhật:  docker compose pull && docker compose up -d
 services:
   equipment:
-    image: ghcr.io/sondv18/holo_equipment:${EQ_VERSION:-2}
+    image: ghcr.io/sondv18/holo_equipment:${EQ_VERSION:-0}
     restart: unless-stopped
     environment:
       EQ_PUBLIC_HOSTS: ${EQ_DOMAIN:?Khai báo EQ_DOMAIN trong file .env}
