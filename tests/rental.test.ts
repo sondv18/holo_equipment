@@ -517,6 +517,18 @@ describe('BR-19 chi nhánh', () => {
 });
 
 describe('BR-20/22/27 ca, báo cáo, khấu hao', () => {
+  it('BR-20 kỹ thuật (không thu tiền) chỉ biết ca đang mở, không thấy số tiền trong ca', async () => {
+    await rented([[mach.id, 1]], T0, T0 + DAY); // ca đang mở có thu cọc tiền mặt
+    await admin.ok('POST', '/admin/users', { username: 'kt2', fullName: 'Kỹ thuật', role: 'technician', password: 'kythuat123', branchId: null });
+    const kt = await Client.login(env, 'kt2', 'kythuat123');
+    const cur = await kt.ok<any>('GET', '/shifts/current');
+    expect(cur.status).toBe('open');
+    expect(cur.cashierName).toBeTruthy();
+    expect(cur.expectedCashMinor).toBeUndefined();
+    expect(cur.depositCashMinor).toBeUndefined();
+    expect((await kt.get(`/shifts/${cur.id}`)).statusCode).toBe(403);
+    expect((await admin.ok<any>('GET', '/shifts/current')).depositCashMinor).toBe(5_000_000);
+  });
   it('BR-20 đối soát ca: tiền mặt dự kiến gồm cọc, tiền thuê, trừ hoàn cọc', async () => {
     const r = await rented([[mach.id, 1]], T0, T0 + DAY); // mở ca 500.000, thu cọc 5.000.000 tiền mặt
     env.clock.now = T0 + DAY;

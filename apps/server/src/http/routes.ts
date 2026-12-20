@@ -499,9 +499,15 @@ export async function registerRoutes(app: FastifyInstance, ctx: AppContext, opts
   });
 
   // ---------- Shifts
-  app.get(`${base}/shifts/current`, async () => {
+  app.get(`${base}/shifts/current`, async (req) => {
     const s = shifts.currentShift(ctx);
-    return s ? shifts.shiftSummary(ctx, s.id) : null;
+    if (!s) return null;
+    const sum = shifts.shiftSummary(ctx, s.id);
+    // Người không thu tiền / không xem mọi ca (kỹ thuật) chỉ cần biết có ca đang mở, không thấy tiền trong ca
+    const perms = A(req).permissions;
+    if (!perms.has('shifts.open_close') && !perms.has('shifts.view_all'))
+      return { id: sum.id, status: sum.status, cashierId: sum.cashierId, cashierName: sum.cashierName, openedAt: sum.openedAt };
+    return sum;
   });
   app.post(`${base}/shifts/open`, async (req) => {
     need(req, 'shifts.open_close');

@@ -60,7 +60,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
       { to: '/calendar', label: 'Lịch thiết bị', icon: <CalendarRange size={18} />, perm: 'rentals.read' },
       { to: '/rentals', label: 'Đơn thuê', icon: <FileText size={18} />, perm: 'rentals.read' },
       { to: '/customers', label: 'Khách hàng & công nợ', icon: <Users size={18} />, perm: 'customers.read' },
-      { to: '/shifts', label: 'Ca làm việc', icon: <Clock size={18} /> },
+      { to: '/shifts', label: 'Ca làm việc', icon: <Clock size={18} />, perm: 'shifts.open_close' },
     ],
   },
   {
