@@ -19,7 +19,7 @@ export async function loadFacts(v: Viewer): Promise<Facts> {
     safe(() => apiGet<{ phone?: string | null; address?: string | null }>('/settings')),
     has('assets.read') ? safe(() => apiGet<unknown[]>('/assets')) : undefined,
     canRentals ? safe(() => apiGet<{ total: number }>('/rentals?limit=1')) : undefined,
-    // Đã giao xe ít nhất một lần: có đơn đang thuê, đã nhận lại hoặc đã đóng.
+    // Đã bàn giao thiết bị ít nhất một lần: có đơn đang thuê, đã nhận lại hoặc đã đóng.
     canRentals ? safe(() => apiGet<{ total: number }>('/rentals?status=active,returned,closed&limit=1')) : undefined,
   ]);
   return {

@@ -41,9 +41,7 @@ const en: Record<string, string> = {
   'Đã ẩn danh sách việc cần làm. Mở lại ở trang Hướng dẫn.': 'To-do list hidden. Reopen it from the Guide page.',
   'Tuyệt vời! Bạn đã hoàn thành các bước bắt đầu.': 'Great! You have finished getting started.',
   'Điền thông tin cửa hàng': 'Fill in store details',
-  'Thêm xe đầu tiên': 'Add your first vehicle',
   'Tạo đơn thuê đầu tiên': 'Create your first rental',
-  'Giao xe cho khách': 'Hand over a vehicle',
   'In hợp đồng': 'Print a contract',
   'Xem báo cáo': 'View reports',
   // Tour: HOLO Equipment (cho thuê thiết bị)
@@ -192,8 +190,6 @@ const en: Record<string, string> = {
   'Menu chính': 'Main menu',
   'Tạo đơn thuê (F1)': 'New rental (F1)',
   'Hôm nay có gì': 'Today at a glance',
-  'Số xe đang cho thuê, xe sẵn sàng, đơn quá hạn trả và doanh thu hôm nay. Bên dưới là xe cần giao, xe sắp về, giấy tờ sắp hết hạn.':
-    "Vehicles on rent, vehicles ready, overdue returns and today's revenue. Below are vehicles to hand over, vehicles due back and expiring documents.",
   'Danh sách 6 việc tự đánh dấu khi bạn làm xong (tính từ dữ liệu cửa hàng). Bấm một việc để được hướng dẫn từng bước.':
     'Six tasks that tick themselves off as you complete them (based on your store data). Click a task for a step-by-step walkthrough.',
   'Cần trợ giúp?': 'Need help?',
@@ -209,9 +205,9 @@ const en: Record<string, string> = {
   'Lưu cài đặt': 'Save settings',
   'Bấm "Lưu cài đặt" sau khi sửa. Việc này trong danh sách tự đánh dấu xong khi đã có số điện thoại hoặc địa chỉ.':
     'Click "Save settings" after editing. This task ticks itself off once a phone number or address is saved.',
-  // Tour: Loại xe & giá thuê
+  // Tour: Loại thiết bị & giá
   'Giá thuê và phụ phí': 'Rates and extra fees',
-  // Tour: Xe & giấy tờ
+  // Tour: Thiết bị
   // Tour: Khách hàng
   'Khách hàng và công nợ': 'Customers and debts',
   'Thêm khách': 'Add customer',
@@ -219,14 +215,14 @@ const en: Record<string, string> = {
     'Click "Add customer" to open the form. You can also add customers while creating a rental. The guide continues once the form appears.',
   'Giấy tờ của khách': "Customer's documents",
   'Tìm khách và công nợ': 'Find customers and debts',
-  // Tour: Lịch xe
+  // Tour: Lịch thiết bị
   'Chọn khoảng ngày': 'Choose the date range',
   'Màu theo trạng thái': 'Colours by status',
   // Tour: Tạo đơn thuê
   '1. Thời gian thuê': '1. Rental period',
   '3. Khách hàng': '3. Customer',
   'Tìm khách theo tên, SĐT, CCCD hoặc thêm khách mới ngay tại đây.': 'Find the customer by name, phone or ID, or add a new one right here.',
-  // Tour: Giao / nhận xe
+  // Tour: Bàn giao / nhận lại
   'Tìm đơn thuê': 'Find a rental',
   'Mở một đơn': 'Open a rental',
   'Thu tiền và cọc': 'Payments and deposit',
