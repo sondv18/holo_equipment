@@ -83,7 +83,11 @@ export default function Calendar() {
           ))}
         </div>
       </div>
-      {q.isLoading && <Loading />}
+      {q.isLoading && (
+        <div data-tour="calendar-grid">
+          <Loading />
+        </div>
+      )}
       {q.data && q.data.assets.length === 0 && <Alert kind="info">{t('Chưa có thiết bị nào. Vào Thiết bị & kiểm định để thêm.')}</Alert>}
       {q.data && q.data.assets.length > 0 && (
         <div data-tour="calendar-grid" className="overflow-x-auto rounded-xl border border-slate-200 bg-white">

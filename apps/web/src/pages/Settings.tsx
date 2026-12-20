@@ -8,7 +8,7 @@ import { toast, useApp } from '../lib/store.ts';
 import { t } from '../lib/i18n.ts';
 import { QrImage } from '../components/QrImage.tsx';
 import { ChangePassword } from './Users.tsx';
-import { Button, Card, Checkbox, Field, Input, MoneyInput, PageHeader, Select, Textarea } from '../components/ui.tsx';
+import { Button, Card, Checkbox, Field, Input, Loading, MoneyInput, PageHeader, Select, Textarea } from '../components/ui.tsx';
 import { Appearance } from '../components/Appearance.tsx';
 import { OnboardingSettingsCard } from '../onboarding/index.ts';
 
@@ -31,7 +31,18 @@ export default function Settings() {
         <ChangePassword />
       </div>
     );
-  if (!f) return null;
+  // Đang tải: vẫn vẽ khung các thẻ để bấm ❓ lúc này không mất bước nào của Hướng dẫn
+  if (!f)
+    return (
+      <div className="space-y-4">
+        <PageHeader title={t('Cài đặt')} actions={<Button data-tour="settings-save" disabled>{t('Lưu cài đặt')}</Button>} />
+        {['settings-store', 'settings-contract', 'settings-bank', 'settings-rental'].map((k) => (
+          <Card key={k} tour={k}>
+            <Loading />
+          </Card>
+        ))}
+      </div>
+    );
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value });
   const save = async () => {
     setBusy(true);

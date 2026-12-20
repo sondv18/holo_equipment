@@ -97,8 +97,10 @@ export const HelpButton = safe(HelpButtonInner);
 function ChecklistInner({ force }: { force?: boolean }) {
   const o = useOnboarding();
   const rows = o.checklist;
-  if (!o.available || !o.enabled || !rows) return null;
+  if (!o.available || !o.enabled) return null;
   const { hidden, collapsed } = o.state.checklist;
+  // Số liệu còn đang tải: vẫn giữ khung để bấm ❓ lúc này không mất bước "Việc cần làm" của Hướng dẫn
+  if (!rows) return hidden ? null : <section data-tour="onb-checklist" aria-busy="true" className="mb-4 min-h-14 rounded-xl border border-brand-100 bg-white" />;
   if (hidden && !force) return null;
   if (hidden && force)
     return (

@@ -48,6 +48,8 @@ export default function Reports() {
           <BranchSelect value={branchId} onChange={setBranchId} />
         </div>
       </div>
+      {/* Khung có từ lúc vào màn: bấm ❓ khi số liệu còn đang tải vẫn có bước này */}
+      {!s && <div data-tour="reports-stats" className="min-h-16" />}
       {s && (
         <div data-tour="reports-stats" className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
           <Stat label={t('Doanh thu')} value={money(s.revenueMinor)} sub={t('{n} đơn · tiền thuê {base} · phụ phí {charges}', { n: s.rentals, base: money(s.baseMinor), charges: money(s.chargesMinor) })} />

@@ -42,7 +42,9 @@ export default function Dashboard() {
         )}
       </div>
       {q.isLoading || !d ? (
-        <Loading />
+        <div data-tour="dashboard-stats">
+          <Loading />
+        </div>
       ) : (
         <div className="space-y-4">
           <div data-tour="dashboard-stats" className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
