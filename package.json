@@ -3,7 +3,7 @@
   "version": "0.1.1",
   "private": true,
   "type": "module",
-  "description": "HOLO Equipment - quản lý cho thuê ô tô, xe máy: lịch xe, cọc, bàn giao. Chạy trên 1 máy Windows hoặc trên VPS",
+  "description": "HOLO Equipment - quản lý cho thuê máy móc, dụng cụ: lịch thiết bị, cọc, bàn giao. Chạy trên 1 máy Windows hoặc trên VPS",
   "license": "GPL-3.0-or-later",
   "packageManager": "pnpm@10.34.10",
   "engines": {
