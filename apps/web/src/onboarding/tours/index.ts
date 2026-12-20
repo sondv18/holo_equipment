@@ -300,6 +300,9 @@ const handover: TourDef = {
     },
     {
       target: 'rental-actions',
+      // Màn chi tiết của một đơn ('/rentals/' + id): người dùng bấm vào đơn thì đi tiếp; bấm "Tiếp" khi chưa mở đơn thì bỏ qua.
+      // Thiếu route thì bước kế thừa '/rentals?status=' và lõi kéo người dùng về danh sách ngay khi đơn vừa mở.
+      route: '/rentals/',
       optional: true,
       title: 'Bàn giao, nhận lại thiết bị',
       body: 'Nút đổi theo trạng thái đơn: Bàn giao (ghi giờ máy, nhiên liệu, phụ kiện, ảnh, giấy tờ giữ) → Nhận lại (trả từng phần, ghi số hỏng / mất; tự tính phí trễ, vượt giờ máy, nhiên liệu) → Quyết toán & đóng đơn. Có cả Gia hạn, Đổi máy, Sự cố tại chỗ và In hợp đồng.',

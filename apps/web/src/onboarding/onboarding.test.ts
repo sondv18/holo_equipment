@@ -193,7 +193,11 @@ describe('Hành trình liền mạch qua nhiều màn', () => {
     const h = tourOf('handover');
     const steps = stepsForDevice(h, true);
     expect(startStepForRoute(h, steps, '/rentals')).toBe(0);
-    expect(routeAt(h, steps, 3)).toBe('/rentals?status=');
+    // Các bước trong đơn ở màn chi tiết '/rentals/' + id: bấm vào đơn thì tour đi tiếp, không bị kéo về danh sách
+    expect(routeAt(h, steps, 2)).toBe('/rentals/');
+    expect(routeAt(h, steps, 3)).toBe('/rentals/');
+    expect(routeMatches(routeAt(h, steps, 2)!, '/rentals/01abc')).toBe(true);
+    expect(startStepForRoute(h, steps, '/rentals/01abc')).toBe(2);
     // từ màn Tạo đơn thuê (/rentals/new) sang Bàn giao / nhận lại phải chuyển trang
     expect(routeMatches(routeAt(h, steps, 0)!, '/rentals/new')).toBe(false);
     expect(routeAt(tourOf('welcome'), stepsForDevice(tourOf('welcome'), true), 0)).toBe('/');
