@@ -18,8 +18,8 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("HOLO Equipment")]
 [assembly: AssemblyDescription("Quan ly cho thue may moc, dung cu - GPL-3.0-or-later")]
 [assembly: AssemblyCopyright("HOLO Equipment contributors - GPL-3.0-or-later")]
-[assembly: AssemblyVersion("0.1.2.0")]
-[assembly: AssemblyFileVersion("0.1.2.0")]
+[assembly: AssemblyVersion("0.1.3.0")]
+[assembly: AssemblyFileVersion("0.1.3.0")]
 
 namespace EquipmentHoloAI
 {
