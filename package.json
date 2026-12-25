@@ -1,6 +1,6 @@
 {
   "name": "equipment-holoai",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "type": "module",
   "description": "HOLO Equipment - quản lý cho thuê máy móc, dụng cụ: lịch thiết bị, cọc, bàn giao. Chạy trên 1 máy Windows hoặc trên VPS",
